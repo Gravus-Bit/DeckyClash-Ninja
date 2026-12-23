@@ -1,6 +1,8 @@
 import asyncio
+import base64
 import email
 import email.message
+import hashlib
 import shutil
 import tempfile
 from typing import Dict, Optional, Tuple
@@ -20,16 +22,74 @@ SUBSCRIPTIONS_DIR = os.path.join(decky.DECKY_PLUGIN_SETTINGS_DIR, "subscriptions
 SubscriptionDict = Dict[str, str]
 Subscription = Tuple[str, str]
 
+_NINJA_PASS_HEADERS = {
+    "subscription-pass-info": ("ninja-pass-info", "#!PASS-INFO "),
+    "ninja-pass-info": ("ninja-pass-info", "#!PASS-INFO "),
+    "subscription-pass2-info": ("ninja-pass2-info", "#!PASS2-INFO "),
+    "ninja-pass2-info": ("ninja-pass2-info", "#!PASS2-INFO "),
+    "subscription-pass3-info": ("ninja-pass3-info", "#!PASS3-INFO "),
+    "ninja-pass3-info": ("ninja-pass3-info", "#!PASS3-INFO "),
+}
+
 def get_path(filename: str) -> str:
     return os.path.join(SUBSCRIPTIONS_DIR, filename + ".yaml")
 
 def _user_agent(user_agent_override: Optional[str] = None) -> str:
     if user_agent_override is not None and user_agent_override.strip() != "":
         return user_agent_override.strip()
-    return f"mihomo/{core.LAST_CORE_VERSION} " \
+    return "clash-ninja/2.5.3 pass 1.0 " \
+           f"mihomo/{core.LAST_CORE_VERSION} " \
            f"clash.meta/{core.LAST_CORE_VERSION} " \
             "clash-verge/2.5.0 mihomo.party/v1.9.5 FlClash/v0.8.93 " \
            f"{metadata.PACKAGE_NAME}/{decky.DECKY_PLUGIN_VERSION}"
+
+def _decode_ninja_pass_header(value: str, key: str) -> Optional[str]:
+    """Decode a PASS-INFO response header supplied by a Ninja subscription."""
+    try:
+        encoded = value.strip()
+        encoded += "=" * (-len(encoded) % 4)
+        cipher = base64.b64decode(encoded, validate=True)
+        decoded = cipher.decode("utf-8").strip()
+        if not (decoded.startswith("{") and decoded.endswith("}")):
+            return None
+        digest = hashlib.sha256(key.encode("utf-8")).digest()
+        plain = bytes(b ^ digest[i % len(digest)] for i, b in enumerate(cipher))
+        return base64.b64encode(plain).decode("ascii")
+    except Exception as e:
+        logger.debug(f"_decode_ninja_pass_header: {key} failed: {e}")
+        return None
+
+def _apply_ninja_pass_info(data: bytes, headers: email.message.Message) -> bytes:
+    """Prepend PASS-INFO credentials from Ninja response headers when missing."""
+    pass_lines = []
+    for header_name, value in headers.items():
+        header = _NINJA_PASS_HEADERS.get(header_name.lower())
+        if header is None:
+            continue
+        key, marker = header
+        plain = _decode_ninja_pass_header(value, key)
+        if plain is None:
+            logger.debug(f"_apply_ninja_pass_info: ignoring invalid {header_name} header")
+            continue
+        pass_lines.append(marker + plain)
+    if not pass_lines:
+        return data
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError as e:
+        logger.debug(f"_apply_ninja_pass_info: subscription is not UTF-8: {e}")
+        return data
+
+    existing_lines = text.split("\n")
+    missing_lines = []
+    for pass_line in pass_lines:
+        payload = pass_line.partition("-INFO ")[2]
+        if not any(payload in line for line in existing_lines):
+            missing_lines.append(pass_line)
+    if not missing_lines:
+        return data
+    logger.debug(f"_apply_ninja_pass_info: adding {len(missing_lines)} PASS-INFO line(s)")
+    return ("\n".join(missing_lines) + "\n" + text).encode("utf-8")
 
 def _deduplicate_name(now_subs: SubscriptionDict, filename: str) -> Optional[str]:
     def check_exist(name) -> bool:
@@ -118,7 +178,7 @@ def download_sub(
             logger.warning(f'download_sub: file exists, removing ...')
             os.remove(path)
         with open(path, 'xb') as out_file:
-            out_file.write(resp.read())
+            out_file.write(_apply_ninja_pass_info(resp.read(), resp.headers))
     except Exception as e:
         logger.error(f"download_sub: io error: {e}")
         return False, f"IO error: {e}"
@@ -202,7 +262,7 @@ async def update_sub(name: str, url: str, timeout: float, user_agent: Optional[s
         req = urllib.request.Request(url, headers={'User-Agent': ua})
         logger.debug(f"update_sub: request headers: {req.header_items()}")
 
-        await utils.get_url_to_file(req, temp_path, timeout)
+        await utils.get_url_to_file(req, temp_path, timeout, transform=_apply_ninja_pass_info)
 
         valid = core.CoreController.check_config(temp_path)
         if not valid:

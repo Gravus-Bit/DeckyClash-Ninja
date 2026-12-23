@@ -43,13 +43,20 @@ async def get_url_to_json(url: str | urllib.request.Request, timeout: Optional[f
         lambda: json.load(urllib.request.urlopen(url, context=_ssl_context, timeout=timeout)),
     ))
 
-async def get_url_to_file(url: str | urllib.request.Request, dest: str, timeout: Optional[float] = None) -> None:
+async def get_url_to_file(
+    url: str | urllib.request.Request,
+    dest: str,
+    timeout: Optional[float] = None,
+    transform: Optional[Callable[[bytes, Any], bytes]] = None,
+) -> None:
     def _impl():
         with urllib.request.urlopen(url, timeout=timeout, context=_ssl_context) as response:
             if response.status is not None and response.status != 200:
                 reason = getattr(response, "reason", "")
                 raise Exception(f"http error: {response.status} {reason}".strip())
             data = response.read()
+            if transform is not None:
+                data = transform(data, response.headers)
         if os.path.exists(dest):
             logger.debug(f"get_url_to_file: removing {dest}")
             os.remove(dest)
