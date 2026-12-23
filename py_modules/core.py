@@ -192,11 +192,27 @@ class CoreController:
             return ""
 
         logger.debug(f"get_version: output: {output}")
-        for s in output.decode().split(" "):
-            if s.startswith("v") or s.startswith("alpha-"):
-                global LAST_CORE_VERSION
-                LAST_CORE_VERSION = s.strip()
-                return LAST_CORE_VERSION
+        version = cls.parse_version(output.decode(errors="replace"))
+        if version:
+            global LAST_CORE_VERSION
+            LAST_CORE_VERSION = version
+            return LAST_CORE_VERSION
+        return ""
+
+    @staticmethod
+    def parse_version(output: str) -> str:
+        """Extract the version from `mihomo -v` output.
+
+        Upstream prints ``Mihomo Meta v1.19.25 ...`` while mihomo-ninja prints
+        ``Mihomo Meta ab32ad2d ...`` (its release tag). Both use the third
+        token as the version, so prefer it over the old v/alpha- scan.
+        """
+        tokens = output.split()
+        if len(tokens) >= 3 and tokens[0] == "Mihomo" and tokens[1] == "Meta":
+            return tokens[2]
+        for token in tokens:
+            if token.startswith("v") or token.startswith("alpha-"):
+                return token
         return ""
 
     @classmethod

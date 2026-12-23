@@ -92,8 +92,6 @@
   "UPGRADE_CHANNEL": "Канал обновлений",
   "LATEST_CHANNEL": "Последние версии",
   "NIGHTLY_CHANNEL": "Ночная версия",
-  "META_CHANNEL": "Ветка Meta",
-  "ALPHA_CHANNEL": "Ветка Alpha",
   "GENERAL": "Общие",
   "CURRENT_ARCHITECTURE": "Текущая архитектура",
   "AUTO_CHECK_UPDATE": "Автоматически проверять наличие обновлений",

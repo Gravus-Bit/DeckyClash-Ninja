@@ -1,9 +1,9 @@
 <div align="center">
   <img src="./assets/logo.svg" width="400" height="200" alt="Decky Clash">
   <div>
-    <img src="https://img.shields.io/github/check-runs/chenx-dust/DeckyClash/main" alt="Actions">
-    <img src="https://img.shields.io/github/v/release/chenx-dust/DeckyClash" alt="Release">
-    <img src="https://img.shields.io/github/downloads/chenx-dust/DeckyClash/total" alt="Downloads">
+    <img src="https://img.shields.io/github/check-runs/Gravus-Bit/DeckyClash/main" alt="Actions">
+    <img src="https://img.shields.io/github/v/release/Gravus-Bit/DeckyClash" alt="Release">
+    <img src="https://img.shields.io/github/downloads/Gravus-Bit/DeckyClash/total" alt="Downloads">
     <img src="https://img.shields.io/badge/license-BSD 3--Clause-blue" alt="License">
   </div>
   <p>
@@ -16,6 +16,9 @@
   <p>
 </div>
 
+> [!NOTE]
+> 本仓库是 [chenx-dust/DeckyClash](https://github.com/chenx-dust/DeckyClash) 的社区分支，将内置内核替换为支持 Ninja 协议的 [mihomo-ninja](https://github.com/kachetong1314/mihomo-ninja)。
+
 ## 免责声明
 
 > [!CAUTION]
@@ -25,7 +28,7 @@
 
 ## 功能
 
-- ✅ **功能齐全：** 内置 [Mihomo](https://github.com/MetaCubeX/mihomo) 核心
+- ✅ **功能齐全：** 内置 [Mihomo Ninja](https://github.com/kachetong1314/mihomo-ninja) 核心，在 Mihomo 的基础上增加了 Ninja 协议支持
 - 🚀 **极速体验：** 前端与后端均经过优化
 - 📦 **易于使用：** 开箱即用，有订阅外部导入、安装引导等实用工具
 - 🔒 **注重安全：** 随机生成的控制器密码、外部访问可选等
@@ -60,15 +63,15 @@ curl -L https://github.com/SteamDeckHomebrew/decky-installer/releases/latest/dow
 > 使用在线安装脚本安装 Decky Clash 需要在能流畅访问 Github 的网络条件下进行。
 
 ```sh
-curl -L https://ba.sh/HMtV | bash
+curl -L https://github.com/Gravus-Bit/DeckyClash/raw/refs/heads/main/install.sh | bash
 ```
 
-安装脚本会从 Github 下载最新的发行版本，以及必要的第三方资源，如：最新的 Mihomo 核心、推荐使用的 Dashboards 以及核心需要的 Geo 文件等。
+安装脚本会从 Github 下载最新的发行版本，以及必要的第三方资源，如：最新的 Mihomo Ninja 核心、推荐使用的 Dashboards 以及核心需要的 Geo 文件等。
 
 脚本包含下载每夜版本、更新第三方资源等功能，可以通过 `-h/--help` 参数查看用法：
 
 ```sh
-curl -L https://ba.sh/HMtV | bash -s -- --help
+curl -L https://github.com/Gravus-Bit/DeckyClash/raw/refs/heads/main/install.sh | bash -s -- --help
 ```
 
 ### 离线安装包
@@ -76,7 +79,7 @@ curl -L https://ba.sh/HMtV | bash -s -- --help
 > [!NOTE]
 > 离线安装包包含所有第三方资源，但无法保证最新。更加适用于目标设备无法访问 Github 的情况。
 
-1. 访问 [Latest Release](https://github.com/chenx-dust/DeckyClash/releases/latest) 页面，根据目标设备架构下载 `Installer-DeckyClash-linux-amd64.sh` 或 `Installer-DeckyClash-linux-arm64.sh`。旧文件名 `Installer-DeckyClash.sh` 对应 amd64 版本。
+1. 访问 [Latest Release](https://github.com/Gravus-Bit/DeckyClash/releases/latest) 页面，根据目标设备架构下载 `Installer-DeckyClash-linux-amd64.sh` 或 `Installer-DeckyClash-linux-arm64.sh`。旧文件名 `Installer-DeckyClash.sh` 对应 amd64 版本。
 
 2. 用任意方法将安装包发送至目标设备，如 USB 存储设备、SCP 等。
 
@@ -94,14 +97,14 @@ curl -L https://ba.sh/HMtV | bash -s -- --help
 
 ## 更新
 
-每次进入 Steam 界面后，插件会自动检查更新。如有新版本会通过通知提醒。
+每次进入 Steam 界面后，插件会自动检查更新。如有新版本会通过通知提醒。插件从本仓库获取更新，内核则跟随 [kachetong1314/mihomo-ninja](https://github.com/kachetong1314/mihomo-ninja) 的最新 Release。
 
 ### 插件内更新
 
 > [!WARNING]
 > 插件内更新 Decky Clash 需要在能流畅访问 Github 的网络条件下进行，可以通过合理使用 DeckyClash 功能来实现。
 
-1. 进入快捷指令菜单，选择 **Decky Clash**。
+1. 进入快捷指令菜单，选择 **Decky Clash Ninja**。
 2. 找到 **版本** 栏目，点击 **管理更新** 按钮。
 3. 程序会自动检查更新，并在 **最新版本** 栏目中显示。
 4. 若 **最新版本** 和 **已安装版本** 不同时，操作按钮会提示更新，点击即可开始。
@@ -115,7 +118,7 @@ curl -L https://ba.sh/HMtV | bash -s -- --help
 执行以下下命令：
 
 ```sh
-curl -L https://ba.sh/HMtV | bash -s -- --without-plugin --without-restart --yes
+curl -L https://github.com/Gravus-Bit/DeckyClash/raw/refs/heads/main/install.sh | bash -s -- --without-plugin --without-restart --yes
 ```
 
 ## 卸载
@@ -126,7 +129,7 @@ curl -L https://ba.sh/HMtV | bash -s -- --without-plugin --without-restart --yes
 在终端执行：
 
 ```sh
-curl -L https://ba.sh/HMtV | bash -s -- --clean-uninstall
+curl -L https://github.com/Gravus-Bit/DeckyClash/raw/refs/heads/main/install.sh | bash -s -- --clean-uninstall
 ```
 
 ## 常见问题
@@ -139,7 +142,8 @@ curl -L https://ba.sh/HMtV | bash -s -- --clean-uninstall
 
 ## 致谢
 
-- [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo): Decky Clash 由 Mihomo 提供支持。
+- [kachetong1314/mihomo-ninja](https://github.com/kachetong1314/mihomo-ninja): 增加了 Ninja 协议支持的 Mihomo 内核，由 Decky Clash Ninja 使用。
+- [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo): 上游 Mihomo 内核。
+- [chenx-dust/DeckyClash](https://github.com/chenx-dust/DeckyClash): 本分支的上游 Decky Clash 插件项目。
 - [ruamel-yaml](https://sourceforge.net/projects/ruamel-yaml/) Decky Clash 使用 ruamel-yaml 作为 YAML 处理器。
 - [YukiCoco/ToMoon](https://github.com/YukiCoco/ToMoon): Decky Clash 是受 To Moon 启发而开发的。
-- [ba.sh](https://app.ba.sh/): 为开源项目提供免费的 URL 短链服务。

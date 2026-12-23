@@ -50,15 +50,15 @@ A: Decky Clash uses its own User Agent when pulling subscriptions, which may cau
 
 ## Update Issues
 
-### Q: How to update Decky Clash and Mihomo core?
+### Q: How to update Decky Clash and Mihomo Ninja core?
 
 A: When automatic update checking is enabled, Decky Clash will periodically check for updates and notify you via notifications when a new version is available. You can also manually check for updates by clicking the latest version button on the plugin's update page. If a new version is available, go to the update page and click the update button. If necessary, you can manually update using the same method as installation; for specific steps, refer to the instructions in the [README](../README.md#install).
 
-If you are a store-installed user, Decky Clash updates will be automatically pushed to your device; you only need to click the update button in Decky Loader. The Mihomo core is only distributed with Decky Clash and will not be updated separately.
+Decky Clash Ninja is a fork and is not distributed through the Decky Store; plugin updates are fetched from this repository's GitHub releases. The bundled Mihomo Ninja core can be updated separately on the plugin's upgrade page, and follows the latest release of [kachetong1314/mihomo-ninja](https://github.com/kachetong1314/mihomo-ninja).
 
 ### Q: Why is my latest version showing a cross mark?
 
-A: Decky Clash obtains the latest version information by checking the Github API. If the Github API request limit is exceeded, the request fails, or the returned data does not meet expectations, the latest version cannot be retrieved correctly, showing a cross mark. Please check whether your network environment can access the Github API. If you are using a proxy service, check whether the API limit has been exceeded due to multi-user sharing, or try again later. If necessary, you can use the offline installation method provided in the [README](../README.md#offline-installer) to obtain the latest version.
+A: Decky Clash obtains the latest version information from GitHub. If the request fails, or the returned data does not meet expectations, the latest version cannot be retrieved correctly, showing a cross mark. Please check whether your network environment can access GitHub (and `api.github.com` if you are using a proxy service), or try again later. If necessary, you can use the offline installation method provided in the [README](../README.md#offline-installer) to obtain the latest version.
 
 # 常见问题
 
@@ -112,12 +112,12 @@ sudo systemctl restart plugin_loader.service
 
 ## 更新问题
 
-### 问：如何更新 Decky Clash 和 Mihomo 核心？
+### 问：如何更新 Decky Clash 和 Mihomo Ninja 核心？
 
 答：在自动检查更新开启时，Decky Clash 会定期检查更新，并在有新版本时通过通知提示。你也可以手动检查更新，在插件的更新页面点击最新版本的按钮来触发更新检查。如果有新版本可用，进入更新页面按照点击更新按钮即可。在必要时，可以采用与安装相同的方法手动更新，具体步骤可以参考 [README](../README_CN.md#安装) 中的说明。
 
-如果你是通过商店安装的用户，Decky Clash 更新会自动推送到你的设备上，只需要在 Decky Loader 中点击更新按钮即可。Mihomo 核心只会随 Decky Clash 分发，不会单独更新。
+Decky Clash Ninja 是一个社区分支，没有上架 Decky 商店；插件更新会从本仓库的 GitHub Releases 获取。内置的 Mihomo Ninja 核心可以在插件的更新页面中单独更新，版本跟随 [kachetong1314/mihomo-ninja](https://github.com/kachetong1314/mihomo-ninja) 的最新 Release。
 
 ### 问：为什么我的最新版本显示为叉号？
 
-答：Decky Clash 通过检查 Github API 来获取最新版本信息，如果 Github API 请求次数超限、请求失败或者返回的数据不符合预期，就会导致无法正确获取最新版本，从而显示为叉号。请检查你的网络环境是否能够访问 Github API，如有使用代理服务，请检查是否因多人共用导致 API 超限，或者稍后再试。如有必要，可以采用 [README](../README_CN.md#离线安装包) 中提供的离线安装方法来获取最新版本。
+答：Decky Clash 通过访问 GitHub 来获取最新版本信息，如果请求失败或者返回的数据不符合预期，就会导致无法正确获取最新版本，从而显示为叉号。请检查你的网络环境是否能够访问 GitHub（如有使用代理服务，可能还需要检查 `api.github.com`），或者稍后再试。如有必要，可以采用 [README](../README_CN.md#离线安装包) 中提供的离线安装方法来获取最新版本。

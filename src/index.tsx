@@ -622,7 +622,7 @@ const Content: FC<{}> = ({ }) => {
           </Field>
         </PanelSectionRow>
         <PanelSectionRow>
-          <Field label="Mihomo">
+          <Field label="Mihomo Ninja">
             {coreVersion}
           </Field>
         </PanelSectionRow>

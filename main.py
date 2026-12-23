@@ -768,15 +768,13 @@ class Plugin:
     async def check_update(self) -> None:
         name_map = {
             upgrade.ResourceType.PLUGIN: "DeckyClash",
-            upgrade.ResourceType.CORE: "Mihomo",
+            upgrade.ResourceType.CORE: "Mihomo Ninja",
         }
         for res in upgrade.RESOURCE_TYPE_ENUMS:
             current = await self.get_version(res.value)
             channel = ""
             if res == upgrade.ResourceType.PLUGIN and current.startswith("nightly-"):
                 channel = "nightly"
-            elif res == upgrade.ResourceType.CORE and current.startswith("alpha-"):
-                channel = "alpha"
 
             latest = await self.get_latest_version(res.value, channel)
             if current and latest and current != latest:

@@ -1,11 +1,11 @@
 {
-  "name": "Decky Clash",
+  "name": "Decky Clash Ninja",
   "author": "Chenx Dust",
   "flags": ["root"],
   "api_version": 1,
   "publish": {
     "tags": ["root", "network"],
-    "description": "Light-weight Clash/Mihomo proxy client for Steam OS.",
-    "image": "https://github.com/chenx-dust/DeckyClash/raw/refs/heads/main/assets/logo.png"
+    "description": "Light-weight Clash/Mihomo proxy client for Steam OS with Mihomo Ninja core.",
+    "image": "https://github.com/Gravus-Bit/DeckyClash/raw/refs/heads/main/assets/logo.png"
   }
 }

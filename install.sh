@@ -2,9 +2,10 @@
 
 set -e
 
-AUTHOR="chenx-dust"
+AUTHOR="Gravus-Bit"
 REPO_NAME="DeckyClash"
 PACKAGE="DeckyClash"
+CORE_REPO="kachetong1314/mihomo-ninja"
 GITHUB_BASE_URL=${OVERRIDE_GITHUB_BASE_URL:-"https://github.com"}
 SCRIPT_URL="${GITHUB_BASE_URL}/${AUTHOR}/${REPO_NAME}/raw/refs/heads/main/install.sh"
 BASE_DIR=${OVERRIDE_BASE_DIR:-"${HOME}/homebrew"}
@@ -28,7 +29,7 @@ function usage() {
   echo "  -v, --version <version>     Specify version"
   echo "      --no-privilege          Run without sudo"
   echo "      --without-plugin        Skip installing ${PACKAGE} plugin"
-  echo "      --without-binary        Skip installing Mihomo"
+  echo "      --without-binary        Skip installing Mihomo Ninja"
   echo "      --without-geo           Skip installing geo files"
   echo "      --without-dashboard     Skip installing dashboards"
   echo "      --without-restart       Skip restarting Decky Loader"
@@ -40,7 +41,7 @@ function usage() {
   echo '  OVERRIDE_BASE_DIR           Override default: "${HOME}/homebrew"'
   echo '  OVERRIDE_PLUGIN_DIR         Override default: "${BASE_DIR}/plugins/${PACKAGE}"'
   echo '  OVERRIDE_DATA_DIR           Override default: "${BASE_DIR}/data/${PACKAGE}"'
-  echo '  OVERRIDE_MIHOMO_ARCH        Override detected Mihomo architecture: amd64 or arm64'
+  echo '  OVERRIDE_MIHOMO_ARCH        Override detected Mihomo Ninja architecture: amd64 or arm64'
   echo
   echo "Examples:"
   echo "  Basic install:   curl -L ${SCRIPT_URL} | bash"
@@ -90,7 +91,7 @@ function resolve_mihomo_arch() {
       echo "arm64"
       ;;
     *)
-      echo "Unsupported architecture for Mihomo: ${machine}" >&2
+      echo "Unsupported architecture for Mihomo Ninja: ${machine}" >&2
       return 1
       ;;
   esac
@@ -224,24 +225,23 @@ echo "Installing Binaries ..."
 if prompt_continue $WITHOUT_BINARY; then
   BIN_DIR="${PLUGIN_DIR}/bin"
   $SUDO mkdir -p "${BIN_DIR}"
-	echo "Installing Mihomo ..."
+  echo "Installing Mihomo Ninja ..."
 
   MIHOMO_ARCH=$(resolve_mihomo_arch)
-  RELEASE_VERSION=$(curl -fsSL "${GITHUB_BASE_URL}/MetaCubeX/mihomo/releases/latest/download/version.txt")
-	RELEASE_URL="${GITHUB_BASE_URL}/MetaCubeX/mihomo/releases/download/${RELEASE_VERSION}/mihomo-linux-${MIHOMO_ARCH}-${RELEASE_VERSION}.gz"
-  if [ -z "${RELEASE_URL}" ]; then
-    echo "Failed to get latest release" >&2
+  # mihomo-ninja has no version.txt; /releases/latest redirects to /releases/tag/<tag>.
+  CORE_RELEASE_URL=$(curl -fsSI -o /dev/null -w '%{redirect_url}' "${GITHUB_BASE_URL}/${CORE_REPO}/releases/latest")
+  RELEASE_VERSION="${CORE_RELEASE_URL##*/}"
+  if [ -z "${RELEASE_VERSION}" ] || [ "${RELEASE_VERSION}" = "${CORE_RELEASE_URL}" ]; then
+    echo "Failed to get latest Mihomo Ninja release" >&2
     exit 1
   fi
+  RELEASE_URL="${GITHUB_BASE_URL}/${CORE_REPO}/releases/download/${RELEASE_VERSION}/ninja-linux-${MIHOMO_ARCH}"
   echo "Version: ${RELEASE_VERSION} (${MIHOMO_ARCH})"
 
-  DL_DEST="${TEMP_DIR}/mihomo.gz"
+  DL_DEST="${TEMP_DIR}/mihomo-ninja"
   INSTALL_DEST="${BIN_DIR}/mihomo"
   wget -O "${DL_DEST}" "${RELEASE_URL}"
-	gzip -d "${DL_DEST}"
-  $SUDO rm -f "${INSTALL_DEST}"
-  $SUDO mv "${TEMP_DIR}/mihomo" "${INSTALL_DEST}"
-	$SUDO chmod +x "${INSTALL_DEST}"
+  $SUDO install -m 0755 "${DL_DEST}" "${INSTALL_DEST}"
 fi
 
 echo "Installing Geo Files ..."

@@ -22,8 +22,8 @@ export const About: FC = () => {
     // The outermost div is to push the content down into the visible area
     <DialogBody>
       <DialogControlsSection>
-        <DescriptionField label="Decky Clash">
-          Light-weight Clash/Mihomo proxy client for Steam OS.
+        <DescriptionField label="Decky Clash Ninja">
+          Light-weight Clash/Mihomo proxy client for Steam OS, with Ninja protocol support.
         </DescriptionField>
         <Field label={t(L.INSTALLED_VERSION)} focusable>
           {version}
@@ -35,13 +35,13 @@ export const About: FC = () => {
           label={t(L.GITHUB_REPO)}
           onClick={() => {
             Navigation.NavigateToExternalWeb(
-              "https://github.com/chenx-dust/DeckyClash"
+              "https://github.com/Gravus-Bit/DeckyClash"
             );
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: "8px" }} >
             <FiGithub style={{ display: "block" }} />
-            chenx-dust/DeckyClash
+            Gravus-Bit/DeckyClash
           </div>
         </Field>
 
@@ -50,10 +50,10 @@ export const About: FC = () => {
         <DialogControlsSectionHeader>
           {t(L.DEPENDENCY)}
         </DialogControlsSectionHeader>
-        <DescriptionField label="Mihomo">
-          Another Mihomo Kernel.
+        <DescriptionField label="Mihomo Ninja">
+          Mihomo kernel with added Ninja protocol support.
           <br />
-          <i>Decky Clash is powered by Mihomo.</i>
+          <i>Decky Clash Ninja is powered by Mihomo Ninja.</i>
         </DescriptionField>
         <Field label={t(L.INSTALLED_VERSION)} focusable>
           {coreVersion}
@@ -65,13 +65,13 @@ export const About: FC = () => {
           label={t(L.GITHUB_REPO)}
           onClick={() => {
             Navigation.NavigateToExternalWeb(
-              "https://github.com/MetaCubeX/mihomo/tree/Meta"
+              "https://github.com/kachetong1314/mihomo-ninja"
             );
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: "8px" }} >
             <FiGithub style={{ display: "block" }} />
-            MetaCubeX/mihomo
+            kachetong1314/mihomo-ninja
           </div>
         </Field>
       </DialogControlsSection>

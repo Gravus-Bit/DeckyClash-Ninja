@@ -1,9 +1,9 @@
 <div align="center">
    <img src="./assets/logo.svg" width="400" height="200" alt="Decky Clash">
    <div>
-      <img src="https://img.shields.io/github/check-runs/chenx-dust/DeckyClash/main" alt="Actions">
-      <img src="https://img.shields.io/github/v/release/chenx-dust/DeckyClash" alt="Release">
-      <img src="https://img.shields.io/github/downloads/chenx-dust/DeckyClash/total" alt="Downloads">
+      <img src="https://img.shields.io/github/check-runs/Gravus-Bit/DeckyClash/main" alt="Actions">
+      <img src="https://img.shields.io/github/v/release/Gravus-Bit/DeckyClash" alt="Release">
+      <img src="https://img.shields.io/github/downloads/Gravus-Bit/DeckyClash/total" alt="Downloads">
       <img src="https://img.shields.io/badge/license-BSD 3--Clause-blue" alt="License">
    </div>
    <p>
@@ -16,12 +16,15 @@
    <p>
 </div>
 
+> [!NOTE]
+> This is a community fork of [chenx-dust/DeckyClash](https://github.com/chenx-dust/DeckyClash) with the bundled core replaced by [mihomo-ninja](https://github.com/kachetong1314/mihomo-ninja), a Mihomo kernel with added Ninja protocol support.
+
 > [!CAUTION]
 > 如果您是中华人民共和国公民或者长期居住在中华人民共和国境内，请在使用前仔细阅读并理解 [免责声明](./README_CN.md#免责声明) 中的内容。下载、安装或使用本项目即表示您同意免责声明中的条款，并承担由此产生的全部责任。
 
 ## Features
 
-- ✅ **Full featured:** [Mihomo](https://github.com/MetaCubeX/mihomo) core included
+- ✅ **Full featured:** [Mihomo Ninja](https://github.com/kachetong1314/mihomo-ninja) core included, with added Ninja protocol support on top of Mihomo
 - 🚀 **Blazing fast:** optimized frontend and backend
 - 📦 **Easy to use:** out of the box, with subscriptions importer and installation guide, etc.
 - 🔒 **Focus on security:** random controller password, controllable outside access, etc.
@@ -50,15 +53,15 @@ curl -L https://github.com/SteamDeckHomebrew/decky-installer/releases/latest/dow
 ### Online Install Script (Recommended)
 
 ```sh
-curl -L https://ba.sh/HMtV | bash
+curl -L https://github.com/Gravus-Bit/DeckyClash/raw/refs/heads/main/install.sh | bash
 ```
 
-The installation script will download the latest release from Github, as well as necessary third-party resources such as the latest Mihomo core, recommended Dashboards, and the Geo files required by the core.
+The installation script will download the latest release from Github, as well as necessary third-party resources such as the latest Mihomo Ninja core, recommended Dashboards, and the Geo files required by the core.
 
 The script includes functions to download nightly versions and update third-party resources, which can be viewed through the `-h` parameter:
 
 ```sh
-curl -L https://ba.sh/HMtV | bash -s -- -h
+curl -L https://github.com/Gravus-Bit/DeckyClash/raw/refs/heads/main/install.sh | bash -s -- -h
 ```
 
 ### Offline Installer
@@ -66,7 +69,7 @@ curl -L https://ba.sh/HMtV | bash -s -- -h
 > [!NOTE]
 > This offline installer includes all necessary third-party resources. However, it may not be up-to-date as the online installer.
 
-1. Go to [Latest Release](https://github.com/chenx-dust/DeckyClash/releases/latest) and download the installer matching the target architecture: `Installer-DeckyClash-linux-amd64.sh` or `Installer-DeckyClash-linux-arm64.sh`. The legacy `Installer-DeckyClash.sh` is the amd64 build.
+1. Go to [Latest Release](https://github.com/Gravus-Bit/DeckyClash/releases/latest) and download the installer matching the target architecture: `Installer-DeckyClash-linux-amd64.sh` or `Installer-DeckyClash-linux-arm64.sh`. The legacy `Installer-DeckyClash.sh` is the amd64 build.
 
 2. Use any method to send the installer to your target device, e.g. USB, SCP, etc.
 
@@ -84,11 +87,11 @@ curl -L https://ba.sh/HMtV | bash -s -- -h
 
 ## Upgrade
 
-Plugin will automatically check for updates every time you enter the Steam interface. If there is a new version, a toast will be shown.
+Plugin will automatically check for updates every time you enter the Steam interface. If there is a new version, a toast will be shown. The plugin is updated from this repository, and the core follows the latest [kachetong1314/mihomo-ninja](https://github.com/kachetong1314/mihomo-ninja) release.
 
 ### Built-in upgrade
 
-1. Enter the Quick Access Menu and select **Decky Clash**.
+1. Enter the Quick Access Menu and select **Decky Clash Ninja**.
 2. Find the **Version** column and click the **Manage Upgrades** button.
 3. The program will automatically check for updates, and the **Latest Version** row will display.
 4. If **Latest Version** and **Installed Version** are different, an upgrade button will be shown, click to start.
@@ -102,7 +105,7 @@ Plugin will automatically check for updates every time you enter the Steam inter
 Use built-in upgrade or execute the following command:
 
 ```sh
-curl -L https://ba.sh/HMtV | bash -s -- --without-plugin --without-restart --yes
+curl -L https://github.com/Gravus-Bit/DeckyClash/raw/refs/heads/main/install.sh | bash -s -- --without-plugin --without-restart --yes
 ```
 
 ## Uninstall
@@ -111,7 +114,7 @@ curl -L https://ba.sh/HMtV | bash -s -- --without-plugin --without-restart --yes
 > The script uninstalls Decky Clash, which will delete all files, including settings, subscriptions, downloaded Dashboards, etc. Please use with caution.
 
 ```sh
-curl -L https://ba.sh/HMtV | bash -s -- --clean-uninstall
+curl -L https://github.com/Gravus-Bit/DeckyClash/raw/refs/heads/main/install.sh | bash -s -- --clean-uninstall
 ```
 
 ## Frequently Asked Questions
@@ -124,7 +127,8 @@ See [DEV_GUIDE.md](./docs/DEV_GUIDE.md) for details.
 
 ## Acknowledge
 
-- [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo): Decky Clash is powered by Mihomo.
+- [kachetong1314/mihomo-ninja](https://github.com/kachetong1314/mihomo-ninja): the Mihomo kernel with added Ninja protocol support, used by Decky Clash Ninja.
+- [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo): the upstream Mihomo kernel.
+- [chenx-dust/DeckyClash](https://github.com/chenx-dust/DeckyClash): the upstream Decky Clash plugin this fork is based on.
 - [ruamel-yaml](https://sourceforge.net/projects/ruamel-yaml/): Decky Clash uses ruamel-yaml as its YAML processor.
 - [YukiCoco/ToMoon](https://github.com/YukiCoco/ToMoon): Decky Clash is inspired by To Moon.
-- [ba.sh](https://app.ba.sh/): Free URL shorten service for open source projects.

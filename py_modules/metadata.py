@@ -1,3 +1,3 @@
 PACKAGE_NAME = "DeckyClash"
-PACKAGE_REPO = "chenx-dust/DeckyClash"
-CORE_REPO = "MetaCubeX/mihomo"
+PACKAGE_REPO = "Gravus-Bit/DeckyClash"
+CORE_REPO = "kachetong1314/mihomo-ninja"

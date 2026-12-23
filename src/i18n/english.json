@@ -92,8 +92,6 @@
     "UPGRADE_CHANNEL": "Upgrade Channel",
     "LATEST_CHANNEL": "Latest",
     "NIGHTLY_CHANNEL": "Nightly",
-    "META_CHANNEL": "Meta Branch",
-    "ALPHA_CHANNEL": "Alpha Branch",
     "GENERAL": "General",
     "CURRENT_ARCHITECTURE": "Current Architecture",
     "AUTO_CHECK_UPDATE": "Check Update Automatically",

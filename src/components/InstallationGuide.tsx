@@ -31,7 +31,7 @@ export const InstallationGuide: FC<InstallationGuideProps> = (props) => {
     if (!success)
       toaster.toast({
         title: t(L.INSTALL_FAILURE),
-        body: `Mihomo: ${error}`,
+        body: `Mihomo Ninja: ${error}`,
         icon: <DeckyClashIcon />,
       });
   };
@@ -81,7 +81,7 @@ export const InstallationGuide: FC<InstallationGuideProps> = (props) => {
       </div>
       <PanelSectionRow>
         <Field
-          label="Mihomo"
+          label="Mihomo Ninja"
           onClick={() => installCore().then(props.refreshCallback)}
         >
           <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>

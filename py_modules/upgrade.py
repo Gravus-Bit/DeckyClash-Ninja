@@ -7,6 +7,8 @@ import shutil
 import stat
 import tempfile
 import time
+import urllib.error
+import urllib.parse
 import urllib.request
 from typing import Awaitable, Callable, Coroutine, Dict, Tuple, Any
 
@@ -80,7 +82,7 @@ def get_mihomo_arch() -> str:
         return "amd64"
     if machine in ("aarch64", "arm64"):
         return "arm64"
-    raise RuntimeError(f"Unsupported architecture for Mihomo: {machine}")
+    raise RuntimeError(f"Unsupported architecture for Mihomo Ninja: {machine}")
 
 async def upgrade_plugin(version: str) -> None:
     logger.info("upgrade_plugin: upgrading")
@@ -137,6 +139,44 @@ async def upgrade_plugin(version: str) -> None:
         logger.info("upgrade_plugin: complete")
         await restart_plugin_loader()
 
+def _install_core_binary(downloaded_filepath: str) -> None:
+    """Install a downloaded mihomo-ninja core without breaking the old one.
+
+    mihomo-ninja publishes raw ELF binaries (not gzip archives), but keep
+    gzip support for compatibility. The download is written to a temporary
+    file next to the core, validated, and atomically moved into place, so a
+    failed or partial download never removes the currently installed core.
+    """
+    core_path = core.CoreController.CORE_PATH
+    tmp_path = f"{core_path}.new"
+
+    with open(downloaded_filepath, "rb") as f:
+        magic = f.read(2)
+    is_gzip = magic == b"\x1f\x8b"
+    if not is_gzip and magic != b"\x7fE":
+        raise RuntimeError(
+            f"upgrade_core: downloaded file is not a mihomo-ninja binary: {downloaded_filepath}"
+        )
+
+    try:
+        with open(downloaded_filepath, "rb") as src, open(tmp_path, "wb") as dst:
+            if is_gzip:
+                with gzip.GzipFile(fileobj=src) as gz:
+                    shutil.copyfileobj(gz, dst)
+            else:
+                shutil.copyfileobj(src, dst)
+
+        with open(tmp_path, "rb") as f:
+            if f.read(4) != b"\x7fELF":
+                raise RuntimeError("upgrade_core: downloaded core is not a valid ELF binary")
+
+        os.chmod(tmp_path, 0o755)
+        shutil.chown(tmp_path, decky.DECKY_USER, decky.DECKY_USER)
+        os.replace(tmp_path, core_path)
+    finally:
+        if os.path.exists(tmp_path):
+            remove_no_fail(tmp_path)
+
 async def upgrade_core(version: str) -> None:
     logger.info("upgrade_core: upgrading")
     downloaded_filepath = await download_resourse(ResourceType.CORE, version)
@@ -144,19 +184,12 @@ async def upgrade_core(version: str) -> None:
 
     if os.path.exists(downloaded_filepath):
         ensure_bin_dir()
-        logger.debug(f"removing old core from {core_path}")
-        # remove core plugin
-        remove_no_fail(core_path)
-
-        logger.debug(f"extracting core to {core_path}")
-        def _impl():
-            with gzip.open(downloaded_filepath, "rb") as f, open(core_path, "wb") as d:
-                    d.write(f.read())
-        await asyncio.to_thread(_impl)
-        os.chmod(core_path, 0o755)
-        shutil.chown(core_path, decky.DECKY_USER, decky.DECKY_USER)
-        # cleanup downloaded files
-        remove_no_fail(downloaded_filepath)
+        try:
+            logger.debug(f"installing core to {core_path}")
+            await asyncio.to_thread(_install_core_binary, downloaded_filepath)
+        finally:
+            # cleanup downloaded files
+            remove_no_fail(downloaded_filepath)
 
         logger.info("upgrade_core: complete")
 
@@ -172,9 +205,7 @@ _URL_MAP: Dict[ResourceType, Callable[[str], str]] = {
         else f"https://github.com/{PACKAGE_REPO}/releases/download/{ver}/DeckyClash.zip"
     ),
     ResourceType.CORE: lambda ver: (
-        f"https://github.com/{CORE_REPO}/releases/download/Prerelease-Alpha/mihomo-linux-{get_mihomo_arch()}-{ver}.gz"
-        if ver.startswith("alpha-")
-        else f"https://github.com/{CORE_REPO}/releases/download/{ver}/mihomo-linux-{get_mihomo_arch()}-{ver}.gz"
+        f"https://github.com/{CORE_REPO}/releases/download/{ver}/ninja-linux-{get_mihomo_arch()}"
     ),
 }
 
@@ -183,11 +214,6 @@ _VERSION_URL_MAP: Dict[ResourceType, Callable[[str], str]] = {
         f"https://github.com/{PACKAGE_REPO}/releases/download/nightly/version.txt"
         if channel == "nightly"
         else f"https://github.com/{PACKAGE_REPO}/releases/latest/download/version.txt"
-    ),
-    ResourceType.CORE: lambda channel: (
-        f"https://github.com/{CORE_REPO}/releases/download/Prerelease-Alpha/version.txt"
-        if channel == "alpha"
-        else f"https://github.com/{CORE_REPO}/releases/latest/download/version.txt"
     ),
 }
 
@@ -242,10 +268,49 @@ def _get_latest_version_text(url: str, timeout: float, debounce_time: float) -> 
     _query_history[url] = (tag, time.time())
     return tag
 
+class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+def _get_latest_core_version(timeout: float, debounce_time: float) -> str:
+    """Resolve the latest mihomo-ninja release tag.
+
+    mihomo-ninja does not publish a version.txt. GitHub redirects
+    /releases/latest to /releases/tag/<tag>, so read the tag from that
+    redirect. This avoids the rate limit of the GitHub API.
+    """
+    url = f"https://github.com/{CORE_REPO}/releases/latest"
+    if url in _query_history:
+        last_query, last_time = _query_history[url]
+        if time.time() - last_time <= debounce_time:
+            return last_query
+
+    request = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "DeckyClash"})
+    opener = urllib.request.build_opener(
+        _NoRedirectHandler(),
+        urllib.request.HTTPSHandler(context=utils.get_ssl_context()),
+    )
+    try:
+        opener.open(request, timeout=timeout)
+    except urllib.error.HTTPError as e:
+        if e.code not in (301, 302, 303, 307, 308):
+            raise
+        location = e.headers.get("Location") or e.headers.get("location")
+    else:
+        raise RuntimeError(f"get_latest_core_version: expected a redirect from {url}")
+
+    path_parts = urllib.parse.urlparse(location or "").path.rstrip("/").split("/")
+    if len(path_parts) < 2 or path_parts[-2] != "tag":
+        raise RuntimeError(f"get_latest_core_version: unexpected redirect location: {location}")
+    tag = path_parts[-1]
+
+    _query_history[url] = (tag, time.time())
+    return tag
+
 async def get_latest_version(res: ResourceType, timeout: float, debounce_time: float, channel: str | None = None) -> str:
-    is_nightly = res == ResourceType.PLUGIN and channel == "nightly"
-    is_alpha = res == ResourceType.CORE and channel == "alpha"
-    version_channel = channel if is_nightly or is_alpha else "latest"
+    if res == ResourceType.CORE:
+        return await asyncio.to_thread(_get_latest_core_version, timeout, debounce_time)
+    version_channel = "nightly" if channel == "nightly" else "latest"
     url = _VERSION_URL_MAP[res](version_channel)
     return await asyncio.to_thread(_get_latest_version_text, url, timeout, debounce_time)
 

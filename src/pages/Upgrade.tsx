@@ -17,9 +17,6 @@ export const Upgrade: FC = () => {
   const [channel, setChannel] = useState<string>(
     window.localStorage.getItem("decky-clash-upgrade-channel") || "latest"
   );
-  const [coreChannel, setCoreChannel] = useState<string>(
-    window.localStorage.getItem("decky-clash-core-upgrade-channel") || "meta"
-  );
   const [autoCheckUpdate, setAutoCheckUpdate] = useState(
     (window.localStorage.getItem("decky-clash-auto-check-update") || "true") === "true"
   );
@@ -36,9 +33,9 @@ export const Upgrade: FC = () => {
     backend.getVersion(ResourceType.PLUGIN).then(setPluginCurrent);
     backend.getLatestVersion(ResourceType.PLUGIN, channel).then(setPluginLatest);
     backend.getVersion(ResourceType.CORE).then(setCoreCurrent);
-    backend.getLatestVersion(ResourceType.CORE, coreChannel).then(setCoreLatest);
+    backend.getLatestVersion(ResourceType.CORE).then(setCoreLatest);
   }
-  useLayoutEffect(getVersions, [channel, coreChannel]);
+  useLayoutEffect(getVersions, [channel]);
 
   const upgradeCallback = (
     func: () => Promise<[boolean, string]>,
@@ -76,7 +73,7 @@ export const Upgrade: FC = () => {
     () => backend.upgrade(ResourceType.PLUGIN, pluginLatest),
     "DeckyClash", pluginLatest
   );
-  const upgradeCore = upgradeCallback(() => backend.upgrade(ResourceType.CORE, coreLatest), "Mihomo", coreLatest);
+  const upgradeCore = upgradeCallback(() => backend.upgrade(ResourceType.CORE, coreLatest), "Mihomo Ninja", coreLatest);
   const upgradeGeos = upgradeCallback(() => backend.installGeos(), t(L.INSTALLATION_GEO), "");
   const upgradeDashboard = upgradeCallback(() => backend.installDashboards(), t(L.INSTALLATION_DASHBOARD), "");
 
@@ -127,7 +124,7 @@ export const Upgrade: FC = () => {
           }}
         />
       </UpgradeItem>
-      <UpgradeItem label="Mihomo" current={coreCurrent} latest={coreLatest}
+      <UpgradeItem label="Mihomo Ninja" current={coreCurrent} latest={coreLatest}
         progressEvent="dl_core_progress"
         checkUpgrading={() => backend.isUpgrading(ResourceType.CORE)}
         cancelCallback={() => backend.cancelUpgrade(ResourceType.CORE)}
@@ -137,23 +134,10 @@ export const Upgrade: FC = () => {
         }}
         onLatestClick={() => {
           setCoreLatest(undefined);
-          backend.getLatestVersion(ResourceType.CORE, coreChannel).then(setCoreLatest);
+          backend.getLatestVersion(ResourceType.CORE).then(setCoreLatest);
         }}
-        onUpgradeClick={upgradeCore}>
-        <DropdownItem
-          label={t(L.UPGRADE_CHANNEL)}
-          rgOptions={[
-            { label: t(L.META_CHANNEL), data: "meta" },
-            { label: t(L.ALPHA_CHANNEL), data: "alpha" },
-          ]}
-          selectedOption={coreChannel}
-          onChange={(value) => {
-            setCoreLatest(undefined);
-            setCoreChannel(value.data);
-            window.localStorage.setItem("decky-clash-core-upgrade-channel", value.data);
-          }}
-        />
-      </UpgradeItem>
+        onUpgradeClick={upgradeCore}
+      />
       <DialogControlsSection>
         <DialogControlsSectionHeader>
           {t(L.MISC)}
