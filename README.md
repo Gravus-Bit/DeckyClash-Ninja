@@ -89,6 +89,25 @@ curl -L https://github.com/Gravus-Bit/DeckyClash-Ninja/raw/refs/heads/main/insta
 
 Plugin will automatically check for updates every time you enter the Steam interface. If there is a new version, a toast will be shown. The plugin is updated from this repository, and the core follows the latest [kachetong1314/mihomo-ninja](https://github.com/kachetong1314/mihomo-ninja) release.
 
+### Upgrading from the original Decky Clash
+
+To switch from the upstream [chenx-dust/DeckyClash](https://github.com/chenx-dust/DeckyClash) to this fork for the first time, run the online install script again in a terminal. It uses the same `DeckyClash` plugin directory as the original, replacing the plugin and the `mihomo` core while keeping subscriptions, settings, and other data by default:
+
+```sh
+curl -L https://github.com/Gravus-Bit/DeckyClash-Ninja/raw/refs/heads/main/install.sh | bash
+```
+
+For an unattended upgrade, add `--yes`:
+
+```sh
+curl -L https://github.com/Gravus-Bit/DeckyClash-Ninja/raw/refs/heads/main/install.sh | bash -s -- --yes
+```
+
+> [!NOTE]
+> After upgrading, the plugin is displayed as **Decky Clash Ninja**. The original plugin's built-in update check still points to the upstream repository, so the first switch requires running the install script manually. After that, built-in updates will come from this repository.
+>
+> Do not add `--clean` for a normal upgrade, as it deletes plugin data, settings, and logs. If you previously set a custom User-Agent, clear it in the plugin settings so the Ninja request headers can be used.
+
 ### Built-in upgrade
 
 1. Enter the Quick Access Menu and select **Decky Clash Ninja**.

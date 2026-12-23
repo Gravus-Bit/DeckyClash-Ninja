@@ -99,6 +99,25 @@ curl -L https://github.com/Gravus-Bit/DeckyClash-Ninja/raw/refs/heads/main/insta
 
 每次进入 Steam 界面后，插件会自动检查更新。如有新版本会通过通知提醒。插件从本仓库获取更新，内核则跟随 [kachetong1314/mihomo-ninja](https://github.com/kachetong1314/mihomo-ninja) 的最新 Release。
 
+### 从原版 Decky Clash 升级
+
+首次从上游 [chenx-dust/DeckyClash](https://github.com/chenx-dust/DeckyClash) 切换到本分支时，请在终端重新运行一次在线安装脚本。脚本沿用原来的 `DeckyClash` 插件目录，会替换插件程序和 `mihomo` 内核，但默认保留订阅、设置等数据：
+
+```sh
+curl -L https://github.com/Gravus-Bit/DeckyClash-Ninja/raw/refs/heads/main/install.sh | bash
+```
+
+无人值守升级可以附加 `--yes`：
+
+```sh
+curl -L https://github.com/Gravus-Bit/DeckyClash-Ninja/raw/refs/heads/main/install.sh | bash -s -- --yes
+```
+
+> [!NOTE]
+> 升级后插件会显示为 **Decky Clash Ninja**。原版的插件内更新检查仍指向原仓库，因此首次切换需要手动运行一次安装脚本；切换后，插件内更新即可从本仓库获取新版本。
+>
+> 普通升级时请勿附加 `--clean`，它会清除插件数据、设置和日志。如果之前设置过自定义 User-Agent，请在插件设置中清空，以便使用 Ninja 请求头。
+
 ### 插件内更新
 
 > [!WARNING]
