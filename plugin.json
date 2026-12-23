@@ -6,6 +6,6 @@
   "publish": {
     "tags": ["root", "network"],
     "description": "Light-weight Clash/Mihomo proxy client for Steam OS with Mihomo Ninja core.",
-    "image": "https://github.com/Gravus-Bit/DeckyClash/raw/refs/heads/main/assets/logo.png"
+    "image": "https://github.com/Gravus-Bit/DeckyClash-Ninja/raw/refs/heads/main/assets/logo.png"
   }
 }

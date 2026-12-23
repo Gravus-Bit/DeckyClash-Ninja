@@ -1,9 +1,9 @@
 <div align="center">
    <img src="./assets/logo.svg" width="400" height="200" alt="Decky Clash">
    <div>
-      <img src="https://img.shields.io/github/check-runs/Gravus-Bit/DeckyClash/main" alt="Actions">
-      <img src="https://img.shields.io/github/v/release/Gravus-Bit/DeckyClash" alt="Release">
-      <img src="https://img.shields.io/github/downloads/Gravus-Bit/DeckyClash/total" alt="Downloads">
+      <img src="https://img.shields.io/github/check-runs/Gravus-Bit/DeckyClash-Ninja/main" alt="Actions">
+      <img src="https://img.shields.io/github/v/release/Gravus-Bit/DeckyClash-Ninja" alt="Release">
+      <img src="https://img.shields.io/github/downloads/Gravus-Bit/DeckyClash-Ninja/total" alt="Downloads">
       <img src="https://img.shields.io/badge/license-BSD 3--Clause-blue" alt="License">
    </div>
    <p>
@@ -53,7 +53,7 @@ curl -L https://github.com/SteamDeckHomebrew/decky-installer/releases/latest/dow
 ### Online Install Script (Recommended)
 
 ```sh
-curl -L https://github.com/Gravus-Bit/DeckyClash/raw/refs/heads/main/install.sh | bash
+curl -L https://github.com/Gravus-Bit/DeckyClash-Ninja/raw/refs/heads/main/install.sh | bash
 ```
 
 The installation script will download the latest release from Github, as well as necessary third-party resources such as the latest Mihomo Ninja core, recommended Dashboards, and the Geo files required by the core.
@@ -61,7 +61,7 @@ The installation script will download the latest release from Github, as well as
 The script includes functions to download nightly versions and update third-party resources, which can be viewed through the `-h` parameter:
 
 ```sh
-curl -L https://github.com/Gravus-Bit/DeckyClash/raw/refs/heads/main/install.sh | bash -s -- -h
+curl -L https://github.com/Gravus-Bit/DeckyClash-Ninja/raw/refs/heads/main/install.sh | bash -s -- -h
 ```
 
 ### Offline Installer
@@ -69,7 +69,7 @@ curl -L https://github.com/Gravus-Bit/DeckyClash/raw/refs/heads/main/install.sh 
 > [!NOTE]
 > This offline installer includes all necessary third-party resources. However, it may not be up-to-date as the online installer.
 
-1. Go to [Latest Release](https://github.com/Gravus-Bit/DeckyClash/releases/latest) and download the installer matching the target architecture: `Installer-DeckyClash-linux-amd64.sh` or `Installer-DeckyClash-linux-arm64.sh`. The legacy `Installer-DeckyClash.sh` is the amd64 build.
+1. Go to [Latest Release](https://github.com/Gravus-Bit/DeckyClash-Ninja/releases/latest) and download the installer matching the target architecture: `Installer-DeckyClash-linux-amd64.sh` or `Installer-DeckyClash-linux-arm64.sh`. The legacy `Installer-DeckyClash.sh` is the amd64 build.
 
 2. Use any method to send the installer to your target device, e.g. USB, SCP, etc.
 
@@ -105,7 +105,7 @@ Plugin will automatically check for updates every time you enter the Steam inter
 Use built-in upgrade or execute the following command:
 
 ```sh
-curl -L https://github.com/Gravus-Bit/DeckyClash/raw/refs/heads/main/install.sh | bash -s -- --without-plugin --without-restart --yes
+curl -L https://github.com/Gravus-Bit/DeckyClash-Ninja/raw/refs/heads/main/install.sh | bash -s -- --without-plugin --without-restart --yes
 ```
 
 ## Uninstall
@@ -114,7 +114,7 @@ curl -L https://github.com/Gravus-Bit/DeckyClash/raw/refs/heads/main/install.sh 
 > The script uninstalls Decky Clash, which will delete all files, including settings, subscriptions, downloaded Dashboards, etc. Please use with caution.
 
 ```sh
-curl -L https://github.com/Gravus-Bit/DeckyClash/raw/refs/heads/main/install.sh | bash -s -- --clean-uninstall
+curl -L https://github.com/Gravus-Bit/DeckyClash-Ninja/raw/refs/heads/main/install.sh | bash -s -- --clean-uninstall
 ```
 
 ## Frequently Asked Questions

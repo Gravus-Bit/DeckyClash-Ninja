@@ -35,13 +35,13 @@ export const About: FC = () => {
           label={t(L.GITHUB_REPO)}
           onClick={() => {
             Navigation.NavigateToExternalWeb(
-              "https://github.com/Gravus-Bit/DeckyClash"
+              "https://github.com/Gravus-Bit/DeckyClash-Ninja"
             );
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: "8px" }} >
             <FiGithub style={{ display: "block" }} />
-            Gravus-Bit/DeckyClash
+            Gravus-Bit/DeckyClash-Ninja
           </div>
         </Field>
 

@@ -3,7 +3,7 @@
 set -e
 
 AUTHOR="Gravus-Bit"
-REPO_NAME="DeckyClash"
+REPO_NAME="DeckyClash-Ninja"
 PACKAGE="DeckyClash"
 CORE_REPO="kachetong1314/mihomo-ninja"
 GITHUB_BASE_URL=${OVERRIDE_GITHUB_BASE_URL:-"https://github.com"}
