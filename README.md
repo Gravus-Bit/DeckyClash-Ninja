@@ -53,15 +53,17 @@ curl -L https://github.com/SteamDeckHomebrew/decky-installer/releases/latest/dow
 ### Online Install Script (Recommended)
 
 ```sh
-curl -L https://github.com/Gravus-Bit/DeckyClash-Ninja/raw/refs/heads/main/install.sh | bash
+curl -fsSL --retry 5 --retry-delay 2 https://raw.githubusercontent.com/Gravus-Bit/DeckyClash-Ninja/main/install.sh | bash
 ```
+
+The command uses `-f` so `curl` fails on an HTTP error instead of passing an error page to `bash`, and `--retry` automatically retries transient GitHub 5xx responses.
 
 The installation script will download the latest release from Github, as well as necessary third-party resources such as the latest Mihomo Ninja core, recommended Dashboards, and the Geo files required by the core.
 
 The script includes functions to download nightly versions and update third-party resources, which can be viewed through the `-h` parameter:
 
 ```sh
-curl -L https://github.com/Gravus-Bit/DeckyClash-Ninja/raw/refs/heads/main/install.sh | bash -s -- -h
+curl -fsSL --retry 5 --retry-delay 2 https://raw.githubusercontent.com/Gravus-Bit/DeckyClash-Ninja/main/install.sh | bash -s -- -h
 ```
 
 ### Offline Installer
@@ -94,13 +96,13 @@ Plugin will automatically check for updates every time you enter the Steam inter
 To switch from the upstream [chenx-dust/DeckyClash](https://github.com/chenx-dust/DeckyClash) to this fork for the first time, run the online install script again in a terminal. It uses the same `DeckyClash` plugin directory as the original, replacing the plugin and the `mihomo` core while keeping subscriptions, settings, and other data by default:
 
 ```sh
-curl -L https://github.com/Gravus-Bit/DeckyClash-Ninja/raw/refs/heads/main/install.sh | bash
+curl -fsSL --retry 5 --retry-delay 2 https://raw.githubusercontent.com/Gravus-Bit/DeckyClash-Ninja/main/install.sh | bash
 ```
 
 For an unattended upgrade, add `--yes`:
 
 ```sh
-curl -L https://github.com/Gravus-Bit/DeckyClash-Ninja/raw/refs/heads/main/install.sh | bash -s -- --yes
+curl -fsSL --retry 5 --retry-delay 2 https://raw.githubusercontent.com/Gravus-Bit/DeckyClash-Ninja/main/install.sh | bash -s -- --yes
 ```
 
 > [!NOTE]
@@ -124,7 +126,7 @@ curl -L https://github.com/Gravus-Bit/DeckyClash-Ninja/raw/refs/heads/main/insta
 Use built-in upgrade or execute the following command:
 
 ```sh
-curl -L https://github.com/Gravus-Bit/DeckyClash-Ninja/raw/refs/heads/main/install.sh | bash -s -- --without-plugin --without-restart --yes
+curl -fsSL --retry 5 --retry-delay 2 https://raw.githubusercontent.com/Gravus-Bit/DeckyClash-Ninja/main/install.sh | bash -s -- --without-plugin --without-restart --yes
 ```
 
 ## Uninstall
@@ -133,7 +135,7 @@ curl -L https://github.com/Gravus-Bit/DeckyClash-Ninja/raw/refs/heads/main/insta
 > The script uninstalls Decky Clash, which will delete all files, including settings, subscriptions, downloaded Dashboards, etc. Please use with caution.
 
 ```sh
-curl -L https://github.com/Gravus-Bit/DeckyClash-Ninja/raw/refs/heads/main/install.sh | bash -s -- --clean-uninstall
+curl -fsSL --retry 5 --retry-delay 2 https://raw.githubusercontent.com/Gravus-Bit/DeckyClash-Ninja/main/install.sh | bash -s -- --clean-uninstall
 ```
 
 ## Frequently Asked Questions

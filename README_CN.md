@@ -63,15 +63,17 @@ curl -L https://github.com/SteamDeckHomebrew/decky-installer/releases/latest/dow
 > 使用在线安装脚本安装 Decky Clash 需要在能流畅访问 Github 的网络条件下进行。
 
 ```sh
-curl -L https://github.com/Gravus-Bit/DeckyClash-Ninja/raw/refs/heads/main/install.sh | bash
+curl -fsSL --retry 5 --retry-delay 2 https://raw.githubusercontent.com/Gravus-Bit/DeckyClash-Ninja/main/install.sh | bash
 ```
+
+上述命令使用 `-f` 让 `curl` 在 HTTP 请求失败时直接报错，避免将错误页面当成脚本执行；`--retry` 会在 GitHub 临时返回 5xx 时自动重试。
 
 安装脚本会从 Github 下载最新的发行版本，以及必要的第三方资源，如：最新的 Mihomo Ninja 核心、推荐使用的 Dashboards 以及核心需要的 Geo 文件等。
 
 脚本包含下载每夜版本、更新第三方资源等功能，可以通过 `-h/--help` 参数查看用法：
 
 ```sh
-curl -L https://github.com/Gravus-Bit/DeckyClash-Ninja/raw/refs/heads/main/install.sh | bash -s -- --help
+curl -fsSL --retry 5 --retry-delay 2 https://raw.githubusercontent.com/Gravus-Bit/DeckyClash-Ninja/main/install.sh | bash -s -- --help
 ```
 
 ### 离线安装包
@@ -104,13 +106,13 @@ curl -L https://github.com/Gravus-Bit/DeckyClash-Ninja/raw/refs/heads/main/insta
 首次从上游 [chenx-dust/DeckyClash](https://github.com/chenx-dust/DeckyClash) 切换到本分支时，请在终端重新运行一次在线安装脚本。脚本沿用原来的 `DeckyClash` 插件目录，会替换插件程序和 `mihomo` 内核，但默认保留订阅、设置等数据：
 
 ```sh
-curl -L https://github.com/Gravus-Bit/DeckyClash-Ninja/raw/refs/heads/main/install.sh | bash
+curl -fsSL --retry 5 --retry-delay 2 https://raw.githubusercontent.com/Gravus-Bit/DeckyClash-Ninja/main/install.sh | bash
 ```
 
 无人值守升级可以附加 `--yes`：
 
 ```sh
-curl -L https://github.com/Gravus-Bit/DeckyClash-Ninja/raw/refs/heads/main/install.sh | bash -s -- --yes
+curl -fsSL --retry 5 --retry-delay 2 https://raw.githubusercontent.com/Gravus-Bit/DeckyClash-Ninja/main/install.sh | bash -s -- --yes
 ```
 
 > [!NOTE]
@@ -137,7 +139,7 @@ curl -L https://github.com/Gravus-Bit/DeckyClash-Ninja/raw/refs/heads/main/insta
 执行以下下命令：
 
 ```sh
-curl -L https://github.com/Gravus-Bit/DeckyClash-Ninja/raw/refs/heads/main/install.sh | bash -s -- --without-plugin --without-restart --yes
+curl -fsSL --retry 5 --retry-delay 2 https://raw.githubusercontent.com/Gravus-Bit/DeckyClash-Ninja/main/install.sh | bash -s -- --without-plugin --without-restart --yes
 ```
 
 ## 卸载
@@ -148,7 +150,7 @@ curl -L https://github.com/Gravus-Bit/DeckyClash-Ninja/raw/refs/heads/main/insta
 在终端执行：
 
 ```sh
-curl -L https://github.com/Gravus-Bit/DeckyClash-Ninja/raw/refs/heads/main/install.sh | bash -s -- --clean-uninstall
+curl -fsSL --retry 5 --retry-delay 2 https://raw.githubusercontent.com/Gravus-Bit/DeckyClash-Ninja/main/install.sh | bash -s -- --clean-uninstall
 ```
 
 ## 常见问题

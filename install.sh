@@ -7,7 +7,8 @@ REPO_NAME="DeckyClash-Ninja"
 PACKAGE="DeckyClash"
 CORE_REPO="kachetong1314/mihomo-ninja"
 GITHUB_BASE_URL=${OVERRIDE_GITHUB_BASE_URL:-"https://github.com"}
-SCRIPT_URL="${GITHUB_BASE_URL}/${AUTHOR}/${REPO_NAME}/raw/refs/heads/main/install.sh"
+RAW_BASE_URL=${OVERRIDE_RAW_BASE_URL:-"https://raw.githubusercontent.com"}
+SCRIPT_URL="${RAW_BASE_URL}/${AUTHOR}/${REPO_NAME}/main/install.sh"
 BASE_DIR=${OVERRIDE_BASE_DIR:-"${HOME}/homebrew"}
 PLUGIN_DIR=${OVERRIDE_PLUGIN_DIR:-"${BASE_DIR}/plugins/${PACKAGE}"}
 DATA_DIR=${OVERRIDE_DATA_DIR:-"${BASE_DIR}/data/${PACKAGE}"}
@@ -21,7 +22,7 @@ SUDO="sudo"
 
 function usage() {
   echo "Usage: install.sh [options]"
-  echo "       curl -L ${SCRIPT_URL} | bash [-s -- [options]]"
+  echo "       curl -fsSL --retry 5 --retry-delay 2 ${SCRIPT_URL} | bash [-s -- [options]]"
   echo
   echo "Options:"
   echo "  -h, --help                  Show this help message and exit"
@@ -38,17 +39,18 @@ function usage() {
   echo
   echo "Environment Variables:"
   echo '  OVERRIDE_GITHUB_BASE_URL    Override default: "https://github.com"'
+  echo '  OVERRIDE_RAW_BASE_URL       Override default: "https://raw.githubusercontent.com"'
   echo '  OVERRIDE_BASE_DIR           Override default: "${HOME}/homebrew"'
   echo '  OVERRIDE_PLUGIN_DIR         Override default: "${BASE_DIR}/plugins/${PACKAGE}"'
   echo '  OVERRIDE_DATA_DIR           Override default: "${BASE_DIR}/data/${PACKAGE}"'
   echo '  OVERRIDE_MIHOMO_ARCH        Override detected Mihomo Ninja architecture: amd64 or arm64'
   echo
   echo "Examples:"
-  echo "  Basic install:   curl -L ${SCRIPT_URL} | bash"
-  echo "  Clean install:   curl -L ${SCRIPT_URL} | bash -s -- --clean"
-  echo "  Clean uninstall: curl -L ${SCRIPT_URL} | bash -s -- --clean-uninstall"
-  echo "  Update blobs:    curl -L ${SCRIPT_URL} | bash -s -- --without-plugin --without-restart"
-  echo "  Nightly version: curl -L ${SCRIPT_URL} | bash -s -- --version nightly"
+  echo "  Basic install:   curl -fsSL --retry 5 --retry-delay 2 ${SCRIPT_URL} | bash"
+  echo "  Clean install:   curl -fsSL --retry 5 --retry-delay 2 ${SCRIPT_URL} | bash -s -- --clean"
+  echo "  Clean uninstall: curl -fsSL --retry 5 --retry-delay 2 ${SCRIPT_URL} | bash -s -- --clean-uninstall"
+  echo "  Update blobs:    curl -fsSL --retry 5 --retry-delay 2 ${SCRIPT_URL} | bash -s -- --without-plugin --without-restart"
+  echo "  Nightly version: curl -fsSL --retry 5 --retry-delay 2 ${SCRIPT_URL} | bash -s -- --version nightly"
 }
 
 function prompt_continue() {
