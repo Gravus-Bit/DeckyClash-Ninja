@@ -19,6 +19,7 @@ CLEAN_DIRS=(
   "${BASE_DIR}/logs/${PACKAGE}"
 )
 SUDO="sudo"
+CLEAN_UNINSTALL=false
 
 function usage() {
   echo "Usage: install.sh [options]"
@@ -35,7 +36,7 @@ function usage() {
   echo "      --without-dashboard     Skip installing dashboards"
   echo "      --without-restart       Skip restarting Decky Loader"
   echo "      --clean                 Remove all plugin files (includes config) before installing"
-  echo "      --clean-uninstall       Uninstall and remove all plugin files (includes config)"
+  echo "      --clean-uninstall       Uninstall, remove all plugin files (includes config), and restart Decky Loader"
   echo
   echo "Environment Variables:"
   echo '  OVERRIDE_GITHUB_BASE_URL    Override default: "https://github.com"'
@@ -149,8 +150,8 @@ while [[ $# -gt 0 ]]; do
       shift
       ;;
     --clean-uninstall)
-      clean_all
-      exit 0
+      CLEAN_UNINSTALL=true
+      shift
       ;;
     -h|--help)
       usage
@@ -164,6 +165,21 @@ while [[ $# -gt 0 ]]; do
       ;;
   esac
 done
+
+if [ "$CLEAN_UNINSTALL" = "true" ]; then
+  clean_all
+  if [ "$WITHOUT_RESTART" = "true" ]; then
+    echo "Skipped restarting Decky Loader. Run 'sudo systemctl restart plugin_loader.service' to refresh the plugin list."
+  else
+    echo "Restarting Decky Loader ..."
+    if ! $SUDO systemctl restart plugin_loader.service; then
+      echo "Failed to restart Decky Loader. Run 'sudo systemctl restart plugin_loader.service' manually to refresh the plugin list." >&2
+      exit 1
+    fi
+  fi
+  echo "Uninstallation complete."
+  exit 0
+fi
 
 if [ "$UID" -eq 0 ]; then
   echo "WARNING: Running as root."

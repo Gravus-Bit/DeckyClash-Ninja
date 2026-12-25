@@ -153,6 +153,8 @@ curl -fsSL --retry 5 --retry-delay 2 https://raw.githubusercontent.com/Gravus-Bi
 curl -fsSL --retry 5 --retry-delay 2 https://raw.githubusercontent.com/Gravus-Bit/DeckyClash-Ninja/main/install.sh | bash -s -- --clean-uninstall
 ```
 
+脚本删除文件后会自动重启 Decky Loader，让已加载的插件从菜单中移除。如果几秒后菜单里仍有旧入口，请重新打开快捷菜单，或手动执行 `sudo systemctl restart plugin_loader.service`。
+
 ## 常见问题
 
 参见 [FAQ.md](./docs/FAQ.md#常见问题)

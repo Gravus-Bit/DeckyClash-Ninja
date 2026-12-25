@@ -138,6 +138,8 @@ curl -fsSL --retry 5 --retry-delay 2 https://raw.githubusercontent.com/Gravus-Bi
 curl -fsSL --retry 5 --retry-delay 2 https://raw.githubusercontent.com/Gravus-Bit/DeckyClash-Ninja/main/install.sh | bash -s -- --clean-uninstall
 ```
 
+After removing the files, the script restarts Decky Loader so the loaded plugin is removed from the menu. If the old entry is still visible after a few seconds, reopen the quick access menu or run `sudo systemctl restart plugin_loader.service` manually.
+
 ## Frequently Asked Questions
 
 See [FAQ.md](./docs/FAQ.md#frequently-asked-questions) for details.
